@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <!-- Heredamos los botones de control del ProductScreen -->
+  <t t-name="pos_pickup_voucher_v18_final.ControlButtonsExt"
+     t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+
+    <!-- Inserta tu botón dentro del contenedor de control buttons -->
+    <xpath expr="//div[contains(@class,'control-buttons')]" position="inside">
+      <div class="control-button" t-on-click="onClickPickup">
+        <i class="fa fa-truck" role="img" aria-label="Recoger en sucursal"/>
+        <span>Recoger en sucursal</span>
+      </div>
+    </xpath>
+  </t>
+</templates>

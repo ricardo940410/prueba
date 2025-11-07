@@ -1,0 +1,87 @@
+
+<odoo>
+  <!-- LIST view -->
+  <record id="view_pos_delivery_voucher_list" model="ir.ui.view">
+    <field name="name">pos.delivery.voucher.list</field>
+    <field name="model">pos.delivery.voucher</field>
+    <field name="arch" type="xml">
+      <list string="Comprobantes de Entrega">
+        <field name="name"/>
+        <field name="pos_order_id"/>
+        <field name="partner_id"/>
+        <field name="warehouse_id"/>
+        <field name="state"/>
+        <field name="promise_date"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- FORM view -->
+  <record id="view_pos_delivery_voucher_form" model="ir.ui.view">
+    <field name="name">pos.delivery.voucher.form</field>
+    <field name="model">pos.delivery.voucher</field>
+    <field name="arch" type="xml">
+      <form string="Comprobante de Entrega">
+        <header>
+          <button name="action_print" type="object" string="Imprimir" class="oe_highlight"/>
+          <!-- En Odoo 17/18 usa modifiers declarativos, no states/attrs -->
+          <button name="action_mark_picked" type="object" string="Marcar Entregado" invisible="state != 'issued'"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,issued,picked,cancel"/>
+        </header>
+        <sheet>
+          <group>
+            <group>
+              <field name="name" readonly="1"/>
+              <field name="pos_order_id" readonly="1"/>
+              <field name="partner_id"/>
+            </group>
+            <group>
+              <field name="warehouse_id"/>
+              <field name="promise_date"/>
+              <field name="token" readonly="1"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Líneas">
+              <field name="line_ids">
+                <list editable="bottom">
+                  <field name="product_id"/>
+                  <field name="name"/>
+                  <field name="qty"/>
+                  <field name="uom_id"/>
+                </list>
+              </field>
+            </page>
+            <page string="Picking">
+              <field name="picking_id"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- Acción -->
+  <record id="action_pos_delivery_voucher" model="ir.actions.act_window">
+    <field name="name">Comprobantes de Entrega POS</field>
+    <field name="res_model">pos.delivery.voucher</field>
+    <field name="view_mode">list,form</field>
+    <field name="view_id" ref="view_pos_delivery_voucher_list"/>
+    <field name="groups_id" eval="[(4, ref('base.group_system')), (4, ref('point_of_sale.group_pos_user')), (4, ref('point_of_sale.group_pos_manager'))]"/>
+  </record>
+
+  <!-- Menú RAÍZ bajo POS -->
+  <menuitem id="menu_pos_delivery_root"
+            name="Comprobantes de Entrega POS"
+            parent="point_of_sale.menu_point_root"
+            sequence="50"
+            groups="base.group_system,point_of_sale.group_pos_user,point_of_sale.group_pos_manager"/>
+
+  <!-- Menú HIJO que abre la acción -->
+  <menuitem id="menu_pos_delivery_voucher"
+            name="Comprobantes"
+            parent="menu_pos_delivery_root"
+            action="action_pos_delivery_voucher"
+            sequence="51"
+            groups="base.group_system,point_of_sale.group_pos_user,point_of_sale.group_pos_manager"/>
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <record id="payment_provider_netpay" model="payment.provider">
+    <field name="name">NetPay</field>
+    <field name="code">netpay</field>
+    <field name="state">test</field>
+    <field name="sequence">50</field>
+  </record>
+</odoo>

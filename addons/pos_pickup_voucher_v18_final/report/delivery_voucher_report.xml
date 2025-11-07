@@ -1,0 +1,58 @@
+<odoo>
+  <template id="report_pos_delivery_voucher">
+    <t t-call="web.external_layout">
+      <div class="page" style="padding:10px;">
+        <t t-foreach="docs" t-as="d">
+          <div class="half" style="height:50%; border-bottom:1px dashed #999; position:relative;">
+            <t t-call="pos_pickup_voucher_v18_final.report_block">
+              <t t-set="d" t-value="d"/>
+              <t t-set="label" t-value="'COPIA CLIENTE'"/>
+            </t>
+          </div>
+          <div class="half" style="height:50%; position:relative;">
+            <t t-call="pos_pickup_voucher_v18_final.report_block">
+              <t t-set="d" t-value="d"/>
+              <t t-set="label" t-value="'COPIA CAJERO'"/>
+            </t>
+          </div>
+        </t>
+      </div>
+    </t>
+  </template>
+  <template id="report_block">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h3 style="margin:0;">Comprobante de Entrega (Will Call)</h3>
+          <p style="margin:0; font-size:12px;">Folio: <strong t-esc="d.name"/></p>
+          <p style="margin:0; font-size:12px;">Token: <strong t-esc="d.token"/></p>
+          <p style="margin:0; font-size:12px;">Cliente: <span t-esc="d.partner_id.display_name or 'Público en general'"/></p>
+          <p style="margin:0; font-size:12px;">Entrega en: <span t-esc="d.warehouse_id.name"/></p>
+          <p style="margin:0; font-size:12px;">Fecha Compromiso: <span t-esc="(d.promise_date and d.promise_date.strftime('%d/%m/%Y %H:%M')) or ''"/></p>
+        </div>
+        <div>
+          <img t-att-src="'/report/barcode/Code128/' + (d.name or '') + '?width=600&amp;height=90'" style="height:60px;"/>
+          <img t-att-src="'/report/barcode/QR/' + (d.token or '') + '?width=120&amp;height=120'" style="display:block; margin-top:5px; height:90px;"/>
+        </div>
+      </div>
+      <table class="table table-sm" style="width:100%; margin-top:8px; font-size:12px; border-collapse:collapse;" border="1" cellpadding="3">
+        <thead>
+          <tr><th style="text-align:left;">Producto</th><th style="text-align:right;">Cant.</th><th style="text-align:left;">UdM</th></tr>
+        </thead>
+        <tbody>
+          <tr t-foreach="d.line_ids" t-as="l">
+            <td><span t-esc="l.name or l.product_id.display_name"/></td>
+            <td style="text-align:right;"><span t-esc="'%.2f' % l.qty"/></td>
+            <td><span t-esc="l.uom_id.name"/></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="display:flex; justify-content:space-between; font-size:11px; margin-top:10px;">
+        <div style="width:48%;"><p style="margin:0;">Firma Cliente:</p><div style="border-top:1px solid #000; height:30px;"></div></div>
+        <div style="width:48%; text-align:right;"><span t-esc="label" style="font-weight:bold;"/></div>
+      </div>
+      <p style="font-size:10px; color:#555; margin-top:6px;">Presentar este comprobante y una identificación. El token o código de barras deberá coincidir con el sistema al momento de la entrega.</p>
+    </div>
+  </template>
+  <report id="action_report_pos_delivery_voucher" string="Comprobante de Entrega POS" model="pos.delivery.voucher" report_type="qweb-pdf" name="pos_pickup_voucher_v18_final.report_pos_delivery_voucher" file="pos_pickup_voucher_v18_final.report_pos_delivery_voucher" paperformat="pos_pickup_voucher_v18_final.paperformat_letter_half"/>
+</odoo>

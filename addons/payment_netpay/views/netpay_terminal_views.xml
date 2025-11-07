@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_netpay_terminal_list" model="ir.ui.view">
+    <field name="name">payment.provider.terminal.list</field>
+    <field name="model">payment.provider.terminal</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="sequence"/>
+        <field name="name"/>
+        <field name="serial_number"/>
+        <field name="store_id"/>
+        <field name="env_mode"/>
+        <field name="base_url"/>
+        <field name="website_id"/>
+        <field name="is_default"/>
+        <field name="active"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_netpay_terminal_form" model="ir.ui.view">
+    <field name="name">payment.provider.terminal.form</field>
+    <field name="model">payment.provider.terminal</field>
+    <field name="arch" type="xml">
+      <form string="NetPay Terminal">
+        <group>
+          <field name="provider_id" readonly="1"/>
+          <field name="name"/>
+        </group>
+        <group>
+          <field name="serial_number"/>
+          <field name="store_id"/>
+          <field name="website_id"/>
+        </group>
+        <group>
+          <field name="env_mode"/>
+          <field name="base_url"/>
+          <field name="is_default"/>
+          <field name="sequence"/>
+          <field name="active"/>
+        </group>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_payment_provider_form_netpay_terminals" model="ir.ui.view">
+    <field name="name">payment.provider.form.netpay.terminals</field>
+    <field name="model">payment.provider</field>
+    <field name="inherit_id" ref="payment.payment_provider_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//form//sheet" position="inside">
+        <group string="NetPay Terminals" invisible="code != 'netpay'">
+          <field name="netpay_terminal_ids">
+            <list editable="bottom">
+              <field name="sequence"/>
+              <field name="name"/>
+              <field name="serial_number"/>
+              <field name="store_id"/>
+              <field name="env_mode"/>
+              <field name="website_id"/>
+              <field name="is_default"/>
+              <field name="active"/>
+            </list>
+          </field>
+        </group>
+      </xpath>
+    </field>
+  </record>
+</odoo>
